@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+      - run: npm ci
+      - run: npm --prefix server ci
+      - name: Типы (приложение и сервер)
+        run: npm run typecheck && npm run typecheck:server
+      - name: Линтер
+        run: npm run lint
+      - name: Тесты (бизнес-логика, демо-источник)
+        run: npm test
+      - name: Тесты прокси (двойник MyDoc API)
+        run: npm run test:server
+      - name: Сборка бандлов Android / iOS / web
+        run: |
+          npx expo export --platform android --output-dir /tmp/export-android
+          npx expo export --platform ios --output-dir /tmp/export-ios
+          npx expo export --platform web --output-dir /tmp/export-web
+      - name: Браузерные сценарии (демо-режим)
+        run: |
+          pip install playwright
+          python3 -m playwright install --with-deps chromium
+          python3 e2e/web_smoke.py /tmp/export-web

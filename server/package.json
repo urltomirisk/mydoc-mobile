@@ -1,0 +1,31 @@
+{
+  "name": "mydoc-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=.env --import tsx --watch src/index.ts",
+    "start": "node --env-file=.env --import tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "probe": "node --env-file=.env --import tsx scripts/probe.ts",
+    "probe:live": "node --env-file=.env --import tsx scripts/probe-live.ts",
+    "start:prod": "node --import tsx src/index.ts",
+    "logins": "node --env-file=.env --import tsx scripts/list-logins.ts",
+    "sources": "node --env-file=.env --import tsx scripts/list-sources.ts",
+    "diag:doctor": "node --env-file=.env --import tsx scripts/diag-doctor.ts"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "helmet": "^9.0.0",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.25",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=20.6"
+  }
+}
